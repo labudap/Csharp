@@ -110,4 +110,4 @@ pids/
 *.pid.lock
 
 # Client-side libraries (managed by LibMan)
-wwwroot/lib/
+Lab1/wwwroot/lib/
