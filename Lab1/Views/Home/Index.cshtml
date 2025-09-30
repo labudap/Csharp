@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Главная страница";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Список</h2>
+<div class="list-group">
+    <a href="#" class="list-group-item list-group-item-action">A. элемент 0 списка</a>
+    <a href="#" class="list-group-item list-group-item-action">B. элемент 1 списка</a>
+    <a href="#" class="list-group-item list-group-item-action">C. элемент 2 списка</a>
+    <a href="#" class="list-group-item list-group-item-action">D. элемент 3 списка</a>
+    <a href="#" class="list-group-item list-group-item-action">E. элемент 4 списка</a>
+</div>
+
+<h2>Форма</h2>
+<div class="form-section">
+    <div class="form-check mb-2">
+        <input class="form-check-input" type="checkbox" id="checkbox1">
+        <label class="form-check-label" for="checkbox1">Чек-бокс 1</label>
+    </div>
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="checkbox2">
+        <label class="form-check-label" for="checkbox2">Чек-бокс 2</label>
+    </div>
+
+    <div class="mb-3">
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="radioGroup" id="radio1" checked>
+            <label class="form-check-label" for="radio1">Радио-1</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="radioGroup" id="radio2">
+            <label class="form-check-label" for="radio2">Радио-2</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="radioGroup" id="radio3">
+            <label class="form-check-label" for="radio3">Радио-3</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="login" class="form-label">Логин:</label>
+        <input type="email" class="form-control" id="login" value="admin@gmail.com">
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">Пароль:</label>
+        <input type="password" class="form-control" id="password" value="password">
+    </div>
+    <button type="submit" class="btn btn-primary">Отправить</button>
+</div>
