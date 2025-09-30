@@ -108,3 +108,6 @@ pids/
 *.pid
 *.seed
 *.pid.lock
+
+# Client-side libraries (managed by LibMan)
+wwwroot/lib/
