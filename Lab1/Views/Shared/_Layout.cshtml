@@ -109,56 +109,21 @@
 <body>
     <header>
         <div class="container">
+            <!-- Панель навигации -->
             <nav class="navbar bg-dark navbar-expand-md border-bottom border-body" data-bs-theme="dark">
                 <a class="navbar-brand" href="#">Labs_V03</a>
-                <div class="navbar-nav">
-                    <a class="nav-item nav-link active" asp-action="Index" asp-controller="Home">Лб 1</a>
-                    <a class="nav-item nav-link" asp-action="Index" asp-controller="Product">Каталог</a>
-                    <a class="nav-item nav-link" asp-area="Admin" asp-page="/Index">Администрирование</a>
-                </div>
-                <a asp-action="Index" asp-controller="Cart" class="navbar-text ms-auto text-decoration-none text-light">
-                    000 руб.
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
-                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
-                    </svg> (0)
-                </a>
 
-                <div class="dropdown ms-4">
-                    <button class="btn btn-secondary dropdown-toggle nav-color" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                        User@gmail.com
-                        <img src="~/images/default-profile-picture.png" width="30" height="30" alt="User" class="rounded-circle" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
-                        <div class="avatar-placeholder" style="display: none;"></div>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
-                        <li>
-                            <div class="dropdown-item-text dropdown-user-info">
-                                <div class="d-flex align-items-center">
-                                    <img src="~/images/default-profile-picture.png" width="50" height="50" alt="User" class="avatar-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
-                                    <div class="avatar-placeholder-large" style="display: none;"></div>
-                                    <div>
-                                        <div class="user-name">User@gmail.com</div>
-                                        <div class="user-department">Кафедра информатики. Гламаздин И.И.</div>
-                                        <div class="user-department">10</div>
-                                    </div>
-                                </div>
-                                <div class="user-email">user@gmail.com</div>
-                            </div>
-                        </li>
-                        <li><hr class="dropdown-divider m-0"></li>
-                        <li>
-                            <form id="logoutForm" class="logout-form" method="post" asp-controller="Account" asp-action="Logout">
-                                @Html.AntiForgeryToken()
-                                <button type="submit" class="logout-btn">Logout</button>
-                            </form>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-        </div>
-    </header>
+                <!-- меню сайта -->
+                <partial name="_MenuPartial" />
+                <!-- меню сайта - конец -->
+                <!-- Информация пользователя -->
+                <partial name="_UserInfoPartial" />
+                <!-- Информация пользователя - конец -->
+            </nav> <!-- Панель навигации - конец -->
+        </div><!-- container - конец -->
+    </header><!-- header - конец -->
 
     <main class="container mt-4">
-
         @RenderBody()
     </main>
 
