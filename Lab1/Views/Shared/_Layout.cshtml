@@ -28,7 +28,6 @@
             margin-bottom: 20px;
         }
 
-        /* Стили для серых ссылок в навигации */
         .navbar-nav .nav-link {
             color: #6c757d !important;
         }
@@ -37,13 +36,11 @@
                 color: #fff !important;
             }
 
-        /* Стили для иконок в футере */
         .footer-icons {
             color: #6c757d !important;
             font-size: 2rem;
         }
 
-        /* Заглушка для аватара */
         .avatar-placeholder {
             width: 30px;
             height: 30px;
@@ -62,7 +59,6 @@
             margin-right: 10px;
         }
 
-        /* Стили для выпадающего меню пользователя */
         .dropdown-user-info {
             padding: 10px 15px;
             min-width: 250px;
@@ -113,54 +109,20 @@
 <body>
     <header>
         <div class="container">
+            <!-- Панель навигации -->
             <nav class="navbar bg-dark navbar-expand-md border-bottom border-body" data-bs-theme="dark">
                 <a class="navbar-brand" href="#">Labs_V03</a>
-                <div class="navbar-nav">
-                    <a class="nav-item nav-link active" href="#">Лб 1</a>
-                    <a class="nav-item nav-link" href="#">Каталог</a>
-                    <a class="nav-item nav-link" href="#">Администрирование</a>
-                </div>
-                <a href="#" class="navbar-text ms-auto text-decoration-none text-light">
-                    000 руб.
-                    <i class="bi bi-cart"></i> (0)
-                </a>
-
-                <div class="dropdown ms-4">
-                    <button class="btn btn-secondary dropdown-toggle nav-color" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                        User@gmail.com
-                        <img src="~/images/default-profile-picture.png" width="30" height="30" alt="User" class="rounded-circle" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
-                        <div class="avatar-placeholder" style="display: none;"></div>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
-                        <li>
-                            <div class="dropdown-item-text dropdown-user-info">
-                                <div class="d-flex align-items-center">
-                                    <img src="~/images/default-profile-picture.png" width="50" height="50" alt="User" class="avatar-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
-                                    <div class="avatar-placeholder-large" style="display: none;"></div>
-                                    <div>
-                                        <div class="user-name">User@gmail.com</div>
-                                        <div class="user-department">Кафедра информатики. Гламаздин И.И.</div>
-                                        <div class="user-department">10</div>
-                                    </div>
-                                </div>
-                                <div class="user-email">user@gmail.com</div>
-                            </div>
-                        </li>
-                        <li><hr class="dropdown-divider m-0"></li>
-                        <li>
-                            <form id="logoutForm" class="logout-form" method="post" asp-controller="Account" asp-action="Logout">
-                                @Html.AntiForgeryToken()
-                                <button type="submit" class="logout-btn">Logout</button>
-                            </form>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-        </div>
-    </header>
+                <!-- меню сайта -->
+                <partial name="_MenuPartial" />
+                <!-- меню сайта - конец -->
+                <!-- Информация пользователя -->
+                <partial name="_UserInfoPartial" />
+                <!-- Информация пользователя - конец -->
+            </nav> <!-- Панель навигации - конец -->
+        </div><!-- container - конец -->
+    </header><!-- header - конец -->
 
     <main class="container mt-4">
-        <!-- КРИТИЧЕСКИ ВАЖНО: этот вызов должен быть -->
         @RenderBody()
     </main>
 

@@ -1,0 +1,23 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLower() ?? string.Empty;
+    var action = ViewContext.RouteData.Values["action"]?.ToString()?.ToLower() ?? string.Empty;
+    var area = ViewContext.RouteData.Values["area"]?.ToString()?.ToLower() ?? string.Empty;
+}
+
+<div class="navbar-nav">
+    <a class="nav-item nav-link @(controller == "home" && action == "index" ? "active" : "")"
+       asp-action="Index"
+       asp-controller="Home">
+        Лб 1
+    </a>
+    <a class="nav-item nav-link @(controller == "product" ? "active" : "")"
+       asp-action="Index"
+       asp-controller="Product">
+        Каталог
+    </a>
+    <a class="nav-item nav-link @(area == "admin" ? "active" : "")"
+       asp-area="Admin"
+       asp-page="/Index">
+        Администрирование
+    </a>
+</div>
