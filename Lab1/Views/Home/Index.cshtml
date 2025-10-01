@@ -3,6 +3,7 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+<h1>@ViewData["LabNum"]</h1>
 <h2>Список</h2>
 <div class="list-group">
     <a href="#" class="list-group-item list-group-item-action">A. элемент 0 списка</a>
@@ -11,6 +12,15 @@
     <a href="#" class="list-group-item list-group-item-action">D. элемент 3 списка</a>
     <a href="#" class="list-group-item list-group-item-action">E. элемент 4 списка</a>
 </div>
+
+<ol class="list-group">
+    @{
+        foreach(var item in ViewBag.Items)
+        {
+            <li class="list-group-item list-group-item-action">@item.Name</li>
+        }
+    }
+</ol>
 
 <h2>Форма</h2>
 <div class="form-section">
@@ -37,6 +47,8 @@
             <label class="form-check-label" for="radio3">Радио-3</label>
         </div>
     </div>
+
+    <select name="selectedItem" asp-items="@ViewBag.DemoList" class="form-control"></select>
 
     <div class="mb-3">
         <label for="login" class="form-label">Логин:</label>

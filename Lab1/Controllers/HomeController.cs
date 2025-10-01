@@ -8,7 +8,7 @@ namespace Lab1.Controllers
     {
         public IActionResult Index()
         {
-            ViewData["Title"] = "Лабораторная работа №2";
+            ViewData["LabNum"] = "Лабораторная работа №2";
 
             var items = new List<ListDemo>
             {
@@ -19,7 +19,9 @@ namespace Lab1.Controllers
                 new ListDemo { Id = 5, Name = "Элемент 5" }
             };
 
-            ViewBag.SelectList = new SelectList(items, "Id", "Name");
+            ViewBag.DemoList = new SelectList(items, "Id", "Name");
+
+            ViewBag.Items = items;
 
             return View();
         }
