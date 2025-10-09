@@ -12,7 +12,7 @@
         /// Получить объект успешного ответа 
         /// </summary> 
         /// <param name="data">передаваемые данные</param> 
-        /// <returns></returns> 
+        /// <returns></returns>     
         public static ResponseData<T> Success(T data)
         {
             return new ResponseData<T> { Data = data };
@@ -23,8 +23,7 @@
         /// <param name="message">Сообщение об ошибке</param> 
         /// <param name="data">Передаваемые данные</param> 
         /// <returns></returns> 
-        public static ResponseData<T> Error(string message,
-    T? data = default)
+        public static ResponseData<T> Error(string message, T? data = default)
         {
             return new ResponseData<T>
             {
