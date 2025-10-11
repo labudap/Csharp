@@ -1,5 +1,8 @@
-﻿using Lab1.Services.CategoryService;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using Lab1.Services.ProductService;
+using Lab1.Services.CategoryService;
+using System.Threading.Tasks;
+using Menu.Domain.Models;
 
 namespace Lab1.Controllers
 {
@@ -14,12 +17,32 @@ namespace Lab1.Controllers
             _categoryService = categoryService;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? category, int pageNo = 1)
         {
-            var productResponse = await _productService.GetProductListAsync(null);
+            var categoryResponse = await _categoryService.GetCategoryListAsync();
+            var categories = categoryResponse.Successfull ? categoryResponse.Data : new List<Menu.Domain.Entities.Category>();
+
+            string currentCategoryName = "Все";
+            if (!string.IsNullOrEmpty(category))
+            {
+                var currentCategory = categories.FirstOrDefault(c => c.NormalizedName == category);
+                currentCategoryName = currentCategory?.Name ?? "Все";
+            }
+
+            ViewData["Categories"] = categories;
+            ViewData["CurrentCategory"] = currentCategoryName;
+            ViewData["CurrentCategoryNormalizedName"] = category;
+            ViewData["CurrentPage"] = pageNo;
+
+            var productResponse = await _productService.GetProductListAsync(category, pageNo);
+
             if (!productResponse.Successfull)
-                return NotFound(productResponse.ErrorMessage);
-            return View(productResponse.Data.Items);
+            {
+                TempData["Error"] = productResponse.ErrorMessage;
+                return View(new ListModel<Menu.Domain.Entities.Dish>());
+            }
+
+            return View(productResponse.Data);
         }
     }
 }
