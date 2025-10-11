@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab1", "Lab1\Lab1.csproj", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Menu.Domain", "Lab1.Domain\Menu.Domain.csproj", "{F19EA2B9-A44C-4576-962B-461927E6A2AD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab1.API", "Lab1.API\Lab1.API.csproj", "{EFA47141-D3A5-4B11-9648-86D44134548B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{F19EA2B9-A44C-4576-962B-461927E6A2AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F19EA2B9-A44C-4576-962B-461927E6A2AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F19EA2B9-A44C-4576-962B-461927E6A2AD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EFA47141-D3A5-4B11-9648-86D44134548B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EFA47141-D3A5-4B11-9648-86D44134548B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EFA47141-D3A5-4B11-9648-86D44134548B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EFA47141-D3A5-4B11-9648-86D44134548B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
