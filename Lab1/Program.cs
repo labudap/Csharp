@@ -1,11 +1,18 @@
 using Lab1.Extensions;
+using Lab1.Services.CategoryService;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.RegisterCustomServices();
+builder.Services.AddHttpClient<IProductService, ApiProductService>(opt =>
+    opt.BaseAddress = new Uri("https://localhost:7002/api/dishes/"));
+
+builder.Services.AddHttpClient<ICategoryService, ApiCategoryService>(opt =>
+    opt.BaseAddress = new Uri("https://localhost:7002/api/categories"));
+
+//builder.RegisterCustomServices();
 
 var app = builder.Build();
 
