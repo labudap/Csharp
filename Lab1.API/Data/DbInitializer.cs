@@ -43,7 +43,7 @@ namespace Lab1.API.Data
                     Name = "Борщ",
                     Description = "Много сала, без сметаны",
                     Price = 280,
-                    Image = $"{baseUrl}/images/borshch.jpg",
+                    Image = $"{baseUrl}/images/borsch.jpg",
                     ImageMimeType = "image/jpeg",
                     CategoryId = categories[2].Id
                 },
